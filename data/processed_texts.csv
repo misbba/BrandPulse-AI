@@ -1,0 +1,121 @@
+text_id,group_id,text,label,split,orig_char_len,orig_word_count,cleaned_text,cleaned_word_count
+T001,positive_0,The new update is useful.,positive,train,25,5,new update useful,3
+T002,positive_0,The new update is useful for my team.,positive,train,37,8,new update useful team,4
+T003,positive_0,The new update is useful during the trial.,positive,train,42,8,new update useful trial,4
+T004,positive_0,The new update is useful this week.,positive,train,35,7,new update useful week,4
+T005,positive_1,Support solved my issue quickly.,positive,train,32,5,support solve issue quickly,4
+T006,positive_1,Support solved my issue quickly for my team.,positive,train,44,8,support solve issue quickly team,5
+T007,positive_1,Support solved my issue quickly during the trial.,positive,train,49,8,support solve issue quickly trial,5
+T008,positive_1,Support solved my issue quickly this week.,positive,train,42,7,support solve issue quickly week,5
+T009,positive_2,The service works reliably.,positive,train,27,4,service work reliably,3
+T010,positive_2,The service works reliably for my team.,positive,train,39,7,service work reliably team,4
+T011,positive_2,The service works reliably during the trial.,positive,train,44,7,service work reliably trial,4
+T012,positive_2,The service works reliably this week.,positive,train,37,6,service work reliably week,4
+T013,positive_3,I love the clear interface.,positive,train,27,5,love clear interface,3
+T014,positive_3,I love the clear interface for my team.,positive,train,39,8,love clear interface team,4
+T015,positive_3,I love the clear interface during the trial.,positive,train,44,8,love clear interface trial,4
+T016,positive_3,I love the clear interface this week.,positive,train,37,7,love clear interface week,4
+T017,positive_4,Setup was smooth and easy.,positive,train,26,5,setup smooth easy,3
+T018,positive_4,Setup was smooth and easy for my team.,positive,train,38,8,setup smooth easy team,4
+T019,positive_4,Setup was smooth and easy during the trial.,positive,train,43,8,setup smooth easy trial,4
+T020,positive_4,Setup was smooth and easy this week.,positive,train,36,7,setup smooth easy week,4
+T021,positive_5,The dashboard is excellent.,positive,train,27,4,dashboard excellent,2
+T022,positive_5,The dashboard is excellent for my team.,positive,train,39,7,dashboard excellent team,3
+T023,positive_5,The dashboard is excellent during the trial.,positive,train,44,7,dashboard excellent trial,3
+T024,positive_5,The dashboard is excellent this week.,positive,train,37,6,dashboard excellent week,3
+T025,positive_6,Billing is clear and fair.,positive,validation,26,5,billing clear fair,3
+T026,positive_6,Billing is clear and fair for my team.,positive,validation,38,8,billing clear fair team,4
+T027,positive_6,Billing is clear and fair during the trial.,positive,validation,43,8,billing clear fair trial,4
+T028,positive_6,Billing is clear and fair this week.,positive,validation,36,7,billing clear fair week,4
+T029,positive_7,The app feels fast.,positive,validation,19,4,app feel fast,3
+T030,positive_7,The app feels fast for my team.,positive,validation,31,7,app feel fast team,4
+T031,positive_7,The app feels fast during the trial.,positive,validation,36,7,app feel fast trial,4
+T032,positive_7,The app feels fast this week.,positive,validation,29,6,app feel fast week,4
+T033,positive_8,Search results are helpful.,positive,test,27,4,search result helpful,3
+T034,positive_8,Search results are helpful for my team.,positive,test,39,7,search result helpful team,4
+T035,positive_8,Search results are helpful during the trial.,positive,test,44,7,search result helpful trial,4
+T036,positive_8,Search results are helpful this week.,positive,test,37,6,search result helpful week,4
+T037,positive_9,My export worked perfectly.,positive,test,27,4,export work perfectly,3
+T038,positive_9,My export worked perfectly for my team.,positive,test,39,7,export work perfectly team,4
+T039,positive_9,My export worked perfectly during the trial.,positive,test,44,7,export work perfectly trial,4
+T040,positive_9,My export worked perfectly this week.,positive,test,37,6,export work perfectly week,4
+T041,negative_0,The new update keeps crashing.,negative,train,30,5,new update keep crash,4
+T042,negative_0,The new update keeps crashing for my team.,negative,train,42,8,new update keep crash team,5
+T043,negative_0,The new update keeps crashing during the trial.,negative,train,47,8,new update keep crash trial,5
+T044,negative_0,The new update keeps crashing this week.,negative,train,40,7,new update keep crash week,5
+T045,negative_1,Support ignored my question.,negative,train,28,4,support ignore question,3
+T046,negative_1,Support ignored my question for my team.,negative,train,40,7,support ignore question team,4
+T047,negative_1,Support ignored my question during the trial.,negative,train,45,7,support ignore question trial,4
+T048,negative_1,Support ignored my question this week.,negative,train,38,6,support ignore question week,4
+T049,negative_2,The service is unavailable again.,negative,train,33,5,service unavailable,2
+T050,negative_2,The service is unavailable again for my team.,negative,train,45,8,service unavailable team,3
+T051,negative_2,The service is unavailable again during the trial.,negative,train,50,8,service unavailable trial,3
+T052,negative_2,The service is unavailable again this week.,negative,train,43,7,service unavailable week,3
+T053,negative_3,The interface is confusing.,negative,train,27,4,interface confuse,2
+T054,negative_3,The interface is confusing for my team.,negative,train,39,7,interface confuse team,3
+T055,negative_3,The interface is confusing during the trial.,negative,train,44,7,interface confuse trial,3
+T056,negative_3,The interface is confusing this week.,negative,train,37,6,interface confuse week,3
+T057,negative_4,Setup failed repeatedly.,negative,train,24,3,setup fail repeatedly,3
+T058,negative_4,Setup failed repeatedly for my team.,negative,train,36,6,setup fail repeatedly team,4
+T059,negative_4,Setup failed repeatedly during the trial.,negative,train,41,6,setup fail repeatedly trial,4
+T060,negative_4,Setup failed repeatedly this week.,negative,train,34,5,setup fail repeatedly week,4
+T061,negative_5,The dashboard is broken.,negative,train,24,4,dashboard break,2
+T062,negative_5,The dashboard is broken for my team.,negative,train,36,7,dashboard break team,3
+T063,negative_5,The dashboard is broken during the trial.,negative,train,41,7,dashboard break trial,3
+T064,negative_5,The dashboard is broken this week.,negative,train,34,6,dashboard break week,3
+T065,negative_6,Billing charged me twice.,negative,validation,25,4,billing charge twice,3
+T066,negative_6,Billing charged me twice for my team.,negative,validation,37,7,billing charge twice team,4
+T067,negative_6,Billing charged me twice during the trial.,negative,validation,42,7,billing charge twice trial,4
+T068,negative_6,Billing charged me twice this week.,negative,validation,35,6,billing charge twice week,4
+T069,negative_7,The app is painfully slow.,negative,validation,26,5,app painfully slow,3
+T070,negative_7,The app is painfully slow for my team.,negative,validation,38,8,app painfully slow team,4
+T071,negative_7,The app is painfully slow during the trial.,negative,validation,43,8,app painfully slow trial,4
+T072,negative_7,The app is painfully slow this week.,negative,validation,36,7,app painfully slow week,4
+T073,negative_8,Search results are irrelevant.,negative,test,30,4,search result irrelevant,3
+T074,negative_8,Search results are irrelevant for my team.,negative,test,42,7,search result irrelevant team,4
+T075,negative_8,Search results are irrelevant during the trial.,negative,test,47,7,search result irrelevant trial,4
+T076,negative_8,Search results are irrelevant this week.,negative,test,40,6,search result irrelevant week,4
+T077,negative_9,My export lost records.,negative,test,23,4,export lose record,3
+T078,negative_9,My export lost records for my team.,negative,test,35,7,export lose record team,4
+T079,negative_9,My export lost records during the trial.,negative,test,40,7,export lose record trial,4
+T080,negative_9,My export lost records this week.,negative,test,33,6,export lose record week,4
+T081,neutral_0,The new update arrived today.,neutral,train,29,5,new update arrive today,4
+T082,neutral_0,The new update arrived today for my team.,neutral,train,41,8,new update arrive today team,5
+T083,neutral_0,The new update arrived today during the trial.,neutral,train,46,8,new update arrive today trial,5
+T084,neutral_0,The new update arrived today this week.,neutral,train,39,7,new update arrive today week,5
+T085,neutral_1,I contacted support this morning.,neutral,train,33,5,contact support morning,3
+T086,neutral_1,I contacted support this morning for my team.,neutral,train,45,8,contact support morning team,4
+T087,neutral_1,I contacted support this morning during the trial.,neutral,train,50,8,contact support morning trial,4
+T088,neutral_1,I contacted support this morning this week.,neutral,train,43,7,contact support morning week,4
+T089,neutral_2,The service has three plans.,neutral,train,28,5,service three plan,3
+T090,neutral_2,The service has three plans for my team.,neutral,train,40,8,service three plan team,4
+T091,neutral_2,The service has three plans during the trial.,neutral,train,45,8,service three plan trial,4
+T092,neutral_2,The service has three plans this week.,neutral,train,38,7,service three plan week,4
+T093,neutral_3,The interface has a settings menu.,neutral,train,34,6,interface setting menu,3
+T094,neutral_3,The interface has a settings menu for my team.,neutral,train,46,9,interface setting menu team,4
+T095,neutral_3,The interface has a settings menu during the trial.,neutral,train,51,9,interface setting menu trial,4
+T096,neutral_3,The interface has a settings menu this week.,neutral,train,44,8,interface setting menu week,4
+T097,neutral_4,Setup takes several steps.,neutral,train,26,4,setup take several step,4
+T098,neutral_4,Setup takes several steps for my team.,neutral,train,38,7,setup take several step team,5
+T099,neutral_4,Setup takes several steps during the trial.,neutral,train,43,7,setup take several step trial,5
+T100,neutral_4,Setup takes several steps this week.,neutral,train,36,6,setup take several step week,5
+T101,neutral_5,The dashboard shows reports.,neutral,train,28,4,dashboard show report,3
+T102,neutral_5,The dashboard shows reports for my team.,neutral,train,40,7,dashboard show report team,4
+T103,neutral_5,The dashboard shows reports during the trial.,neutral,train,45,7,dashboard show report trial,4
+T104,neutral_5,The dashboard shows reports this week.,neutral,train,38,6,dashboard show report week,4
+T105,neutral_6,Billing happens monthly.,neutral,validation,24,3,billing happen monthly,3
+T106,neutral_6,Billing happens monthly for my team.,neutral,validation,36,6,billing happen monthly team,4
+T107,neutral_6,Billing happens monthly during the trial.,neutral,validation,41,6,billing happen monthly trial,4
+T108,neutral_6,Billing happens monthly this week.,neutral,validation,34,5,billing happen monthly week,4
+T109,neutral_7,The app runs on desktop.,neutral,validation,24,5,app run desktop,3
+T110,neutral_7,The app runs on desktop for my team.,neutral,validation,36,8,app run desktop team,4
+T111,neutral_7,The app runs on desktop during the trial.,neutral,validation,41,8,app run desktop trial,4
+T112,neutral_7,The app runs on desktop this week.,neutral,validation,34,7,app run desktop week,4
+T113,neutral_8,Search has a date filter.,neutral,test,25,5,search date filter,3
+T114,neutral_8,Search has a date filter for my team.,neutral,test,37,8,search date filter team,4
+T115,neutral_8,Search has a date filter during the trial.,neutral,test,42,8,search date filter trial,4
+T116,neutral_8,Search has a date filter this week.,neutral,test,35,7,search date filter week,4
+T117,neutral_9,My export contains ten columns.,neutral,test,31,5,export contains ten column,4
+T118,neutral_9,My export contains ten columns for my team.,neutral,test,43,8,export contains ten column team,5
+T119,neutral_9,My export contains ten columns during the trial.,neutral,test,48,8,export contains ten column trial,5
+T120,neutral_9,My export contains ten columns this week.,neutral,test,41,7,export contains ten column week,5

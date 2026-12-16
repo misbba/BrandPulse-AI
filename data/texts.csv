@@ -1,0 +1,121 @@
+text_id,group_id,text,label,split
+T001,positive_0,The new update is useful.,positive,train
+T002,positive_0,The new update is useful for my team.,positive,train
+T003,positive_0,The new update is useful during the trial.,positive,train
+T004,positive_0,The new update is useful this week.,positive,train
+T005,positive_1,Support solved my issue quickly.,positive,train
+T006,positive_1,Support solved my issue quickly for my team.,positive,train
+T007,positive_1,Support solved my issue quickly during the trial.,positive,train
+T008,positive_1,Support solved my issue quickly this week.,positive,train
+T009,positive_2,The service works reliably.,positive,train
+T010,positive_2,The service works reliably for my team.,positive,train
+T011,positive_2,The service works reliably during the trial.,positive,train
+T012,positive_2,The service works reliably this week.,positive,train
+T013,positive_3,I love the clear interface.,positive,train
+T014,positive_3,I love the clear interface for my team.,positive,train
+T015,positive_3,I love the clear interface during the trial.,positive,train
+T016,positive_3,I love the clear interface this week.,positive,train
+T017,positive_4,Setup was smooth and easy.,positive,train
+T018,positive_4,Setup was smooth and easy for my team.,positive,train
+T019,positive_4,Setup was smooth and easy during the trial.,positive,train
+T020,positive_4,Setup was smooth and easy this week.,positive,train
+T021,positive_5,The dashboard is excellent.,positive,train
+T022,positive_5,The dashboard is excellent for my team.,positive,train
+T023,positive_5,The dashboard is excellent during the trial.,positive,train
+T024,positive_5,The dashboard is excellent this week.,positive,train
+T025,positive_6,Billing is clear and fair.,positive,validation
+T026,positive_6,Billing is clear and fair for my team.,positive,validation
+T027,positive_6,Billing is clear and fair during the trial.,positive,validation
+T028,positive_6,Billing is clear and fair this week.,positive,validation
+T029,positive_7,The app feels fast.,positive,validation
+T030,positive_7,The app feels fast for my team.,positive,validation
+T031,positive_7,The app feels fast during the trial.,positive,validation
+T032,positive_7,The app feels fast this week.,positive,validation
+T033,positive_8,Search results are helpful.,positive,test
+T034,positive_8,Search results are helpful for my team.,positive,test
+T035,positive_8,Search results are helpful during the trial.,positive,test
+T036,positive_8,Search results are helpful this week.,positive,test
+T037,positive_9,My export worked perfectly.,positive,test
+T038,positive_9,My export worked perfectly for my team.,positive,test
+T039,positive_9,My export worked perfectly during the trial.,positive,test
+T040,positive_9,My export worked perfectly this week.,positive,test
+T041,negative_0,The new update keeps crashing.,negative,train
+T042,negative_0,The new update keeps crashing for my team.,negative,train
+T043,negative_0,The new update keeps crashing during the trial.,negative,train
+T044,negative_0,The new update keeps crashing this week.,negative,train
+T045,negative_1,Support ignored my question.,negative,train
+T046,negative_1,Support ignored my question for my team.,negative,train
+T047,negative_1,Support ignored my question during the trial.,negative,train
+T048,negative_1,Support ignored my question this week.,negative,train
+T049,negative_2,The service is unavailable again.,negative,train
+T050,negative_2,The service is unavailable again for my team.,negative,train
+T051,negative_2,The service is unavailable again during the trial.,negative,train
+T052,negative_2,The service is unavailable again this week.,negative,train
+T053,negative_3,The interface is confusing.,negative,train
+T054,negative_3,The interface is confusing for my team.,negative,train
+T055,negative_3,The interface is confusing during the trial.,negative,train
+T056,negative_3,The interface is confusing this week.,negative,train
+T057,negative_4,Setup failed repeatedly.,negative,train
+T058,negative_4,Setup failed repeatedly for my team.,negative,train
+T059,negative_4,Setup failed repeatedly during the trial.,negative,train
+T060,negative_4,Setup failed repeatedly this week.,negative,train
+T061,negative_5,The dashboard is broken.,negative,train
+T062,negative_5,The dashboard is broken for my team.,negative,train
+T063,negative_5,The dashboard is broken during the trial.,negative,train
+T064,negative_5,The dashboard is broken this week.,negative,train
+T065,negative_6,Billing charged me twice.,negative,validation
+T066,negative_6,Billing charged me twice for my team.,negative,validation
+T067,negative_6,Billing charged me twice during the trial.,negative,validation
+T068,negative_6,Billing charged me twice this week.,negative,validation
+T069,negative_7,The app is painfully slow.,negative,validation
+T070,negative_7,The app is painfully slow for my team.,negative,validation
+T071,negative_7,The app is painfully slow during the trial.,negative,validation
+T072,negative_7,The app is painfully slow this week.,negative,validation
+T073,negative_8,Search results are irrelevant.,negative,test
+T074,negative_8,Search results are irrelevant for my team.,negative,test
+T075,negative_8,Search results are irrelevant during the trial.,negative,test
+T076,negative_8,Search results are irrelevant this week.,negative,test
+T077,negative_9,My export lost records.,negative,test
+T078,negative_9,My export lost records for my team.,negative,test
+T079,negative_9,My export lost records during the trial.,negative,test
+T080,negative_9,My export lost records this week.,negative,test
+T081,neutral_0,The new update arrived today.,neutral,train
+T082,neutral_0,The new update arrived today for my team.,neutral,train
+T083,neutral_0,The new update arrived today during the trial.,neutral,train
+T084,neutral_0,The new update arrived today this week.,neutral,train
+T085,neutral_1,I contacted support this morning.,neutral,train
+T086,neutral_1,I contacted support this morning for my team.,neutral,train
+T087,neutral_1,I contacted support this morning during the trial.,neutral,train
+T088,neutral_1,I contacted support this morning this week.,neutral,train
+T089,neutral_2,The service has three plans.,neutral,train
+T090,neutral_2,The service has three plans for my team.,neutral,train
+T091,neutral_2,The service has three plans during the trial.,neutral,train
+T092,neutral_2,The service has three plans this week.,neutral,train
+T093,neutral_3,The interface has a settings menu.,neutral,train
+T094,neutral_3,The interface has a settings menu for my team.,neutral,train
+T095,neutral_3,The interface has a settings menu during the trial.,neutral,train
+T096,neutral_3,The interface has a settings menu this week.,neutral,train
+T097,neutral_4,Setup takes several steps.,neutral,train
+T098,neutral_4,Setup takes several steps for my team.,neutral,train
+T099,neutral_4,Setup takes several steps during the trial.,neutral,train
+T100,neutral_4,Setup takes several steps this week.,neutral,train
+T101,neutral_5,The dashboard shows reports.,neutral,train
+T102,neutral_5,The dashboard shows reports for my team.,neutral,train
+T103,neutral_5,The dashboard shows reports during the trial.,neutral,train
+T104,neutral_5,The dashboard shows reports this week.,neutral,train
+T105,neutral_6,Billing happens monthly.,neutral,validation
+T106,neutral_6,Billing happens monthly for my team.,neutral,validation
+T107,neutral_6,Billing happens monthly during the trial.,neutral,validation
+T108,neutral_6,Billing happens monthly this week.,neutral,validation
+T109,neutral_7,The app runs on desktop.,neutral,validation
+T110,neutral_7,The app runs on desktop for my team.,neutral,validation
+T111,neutral_7,The app runs on desktop during the trial.,neutral,validation
+T112,neutral_7,The app runs on desktop this week.,neutral,validation
+T113,neutral_8,Search has a date filter.,neutral,test
+T114,neutral_8,Search has a date filter for my team.,neutral,test
+T115,neutral_8,Search has a date filter during the trial.,neutral,test
+T116,neutral_8,Search has a date filter this week.,neutral,test
+T117,neutral_9,My export contains ten columns.,neutral,test
+T118,neutral_9,My export contains ten columns for my team.,neutral,test
+T119,neutral_9,My export contains ten columns during the trial.,neutral,test
+T120,neutral_9,My export contains ten columns this week.,neutral,test

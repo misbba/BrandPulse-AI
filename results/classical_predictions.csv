@@ -1,0 +1,121 @@
+text_id,group_id,split,label,text,cleaned_text,predicted_label,prob_negative,prob_neutral,prob_positive
+T001,positive_0,train,positive,The new update is useful.,new update useful,positive,0.1815642932219449,0.188445086251749,0.6299906205263062
+T002,positive_0,train,positive,The new update is useful for my team.,new update useful team,positive,0.199369829115057,0.19508754691252045,0.6055426239724225
+T003,positive_0,train,positive,The new update is useful during the trial.,new update useful trial,positive,0.199369829115057,0.19508754691252045,0.6055426239724225
+T004,positive_0,train,positive,The new update is useful this week.,new update useful week,positive,0.199369829115057,0.19508754691252045,0.6055426239724225
+T005,positive_1,train,positive,Support solved my issue quickly.,support solve issue quickly,positive,0.15117619109440136,0.1561509631743423,0.6926728457312563
+T006,positive_1,train,positive,Support solved my issue quickly for my team.,support solve issue quickly team,positive,0.16335766137924324,0.16106967356022633,0.6755726650605305
+T007,positive_1,train,positive,Support solved my issue quickly during the trial.,support solve issue quickly trial,positive,0.16335766137924324,0.16106967356022633,0.6755726650605305
+T008,positive_1,train,positive,Support solved my issue quickly this week.,support solve issue quickly week,positive,0.16335766137924324,0.16106967356022633,0.6755726650605305
+T009,positive_2,train,positive,The service works reliably.,service work reliably,positive,0.16350668171811022,0.15718144029913977,0.67931187798275
+T010,positive_2,train,positive,The service works reliably for my team.,service work reliably team,positive,0.17939123939305757,0.16425491073185564,0.6563538498750868
+T011,positive_2,train,positive,The service works reliably during the trial.,service work reliably trial,positive,0.17939123939305757,0.16425491073185564,0.6563538498750868
+T012,positive_2,train,positive,The service works reliably this week.,service work reliably week,positive,0.17939123939305757,0.16425491073185564,0.6563538498750868
+T013,positive_3,train,positive,I love the clear interface.,love clear interface,positive,0.16350668171811022,0.15718144029913977,0.67931187798275
+T014,positive_3,train,positive,I love the clear interface for my team.,love clear interface team,positive,0.17939123939305754,0.16425491073185555,0.6563538498750868
+T015,positive_3,train,positive,I love the clear interface during the trial.,love clear interface trial,positive,0.17939123939305754,0.16425491073185555,0.6563538498750868
+T016,positive_3,train,positive,I love the clear interface this week.,love clear interface week,positive,0.17939123939305754,0.16425491073185555,0.6563538498750868
+T017,positive_4,train,positive,Setup was smooth and easy.,setup smooth easy,positive,0.15590622834192794,0.15528620098219476,0.6888075706758773
+T018,positive_4,train,positive,Setup was smooth and easy for my team.,setup smooth easy team,positive,0.17181952467096762,0.16259053693850428,0.665589938390528
+T019,positive_4,train,positive,Setup was smooth and easy during the trial.,setup smooth easy trial,positive,0.17181952467096762,0.16259053693850428,0.665589938390528
+T020,positive_4,train,positive,Setup was smooth and easy this week.,setup smooth easy week,positive,0.17181952467096762,0.16259053693850428,0.665589938390528
+T021,positive_5,train,positive,The dashboard is excellent.,dashboard excellent,positive,0.17455459940503767,0.1643772954279245,0.6610681051670378
+T022,positive_5,train,positive,The dashboard is excellent for my team.,dashboard excellent team,positive,0.19758246774524182,0.17591370647927793,0.6265038257754802
+T023,positive_5,train,positive,The dashboard is excellent during the trial.,dashboard excellent trial,positive,0.19758246774524182,0.17591370647927793,0.6265038257754802
+T024,positive_5,train,positive,The dashboard is excellent this week.,dashboard excellent week,positive,0.19758246774524182,0.17591370647927793,0.6265038257754802
+T025,positive_6,validation,positive,Billing is clear and fair.,billing clear fair,positive,0.18279588018114842,0.19415108412341722,0.6230530356954344
+T026,positive_6,validation,positive,Billing is clear and fair for my team.,billing clear fair team,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T027,positive_6,validation,positive,Billing is clear and fair during the trial.,billing clear fair trial,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T028,positive_6,validation,positive,Billing is clear and fair this week.,billing clear fair week,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T029,positive_7,validation,positive,The app feels fast.,app feel fast,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T030,positive_7,validation,positive,The app feels fast for my team.,app feel fast team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T031,positive_7,validation,positive,The app feels fast during the trial.,app feel fast trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T032,positive_7,validation,positive,The app feels fast this week.,app feel fast week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T033,positive_8,test,positive,Search results are helpful.,search result helpful,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T034,positive_8,test,positive,Search results are helpful for my team.,search result helpful team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T035,positive_8,test,positive,Search results are helpful during the trial.,search result helpful trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T036,positive_8,test,positive,Search results are helpful this week.,search result helpful week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T037,positive_9,test,positive,My export worked perfectly.,export work perfectly,positive,0.18279588018114842,0.19415108412341722,0.6230530356954344
+T038,positive_9,test,positive,My export worked perfectly for my team.,export work perfectly team,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T039,positive_9,test,positive,My export worked perfectly during the trial.,export work perfectly trial,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T040,positive_9,test,positive,My export worked perfectly this week.,export work perfectly week,positive,0.21323091114072046,0.2085242643087237,0.5782448245505558
+T041,negative_0,train,negative,The new update keeps crashing.,new update keep crash,negative,0.638289017210926,0.17282496610238915,0.1888860166866849
+T042,negative_0,train,negative,The new update keeps crashing for my team.,new update keep crash team,negative,0.6289148664789997,0.17558176806546713,0.19550336545553315
+T043,negative_0,train,negative,The new update keeps crashing during the trial.,new update keep crash trial,negative,0.6289148664789997,0.17558176806546713,0.19550336545553315
+T044,negative_0,train,negative,The new update keeps crashing this week.,new update keep crash week,negative,0.6289148664789999,0.1755817680654671,0.19550336545553312
+T045,negative_1,train,negative,Support ignored my question.,support ignore question,negative,0.6837348110115866,0.16268975633199276,0.15357543265642057
+T046,negative_1,train,negative,Support ignored my question for my team.,support ignore question team,negative,0.6693953923109182,0.16758388869342347,0.16302071899565837
+T047,negative_1,train,negative,Support ignored my question during the trial.,support ignore question trial,negative,0.6693953923109182,0.16758388869342347,0.16302071899565837
+T048,negative_1,train,negative,Support ignored my question this week.,support ignore question week,negative,0.6693953923109182,0.16758388869342347,0.16302071899565837
+T049,negative_2,train,negative,The service is unavailable again.,service unavailable,negative,0.6643756079142196,0.16960895522757818,0.16601543685820222
+T050,negative_2,train,negative,The service is unavailable again for my team.,service unavailable team,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T051,negative_2,train,negative,The service is unavailable again during the trial.,service unavailable trial,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T052,negative_2,train,negative,The service is unavailable again this week.,service unavailable week,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T053,negative_3,train,negative,The interface is confusing.,interface confuse,negative,0.6643756079142196,0.16960895522757818,0.16601543685820222
+T054,negative_3,train,negative,The interface is confusing for my team.,interface confuse team,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T055,negative_3,train,negative,The interface is confusing during the trial.,interface confuse trial,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T056,negative_3,train,negative,The interface is confusing this week.,interface confuse week,negative,0.6407277365963943,0.17851870385597127,0.1807535595476344
+T057,negative_4,train,negative,Setup failed repeatedly.,setup fail repeatedly,negative,0.6838437976738783,0.1565578042592122,0.15959839806690956
+T058,negative_4,train,negative,Setup failed repeatedly for my team.,setup fail repeatedly team,negative,0.6693911266284347,0.1616847717592202,0.1689241016123452
+T059,negative_4,train,negative,Setup failed repeatedly during the trial.,setup fail repeatedly trial,negative,0.6693911266284347,0.1616847717592202,0.1689241016123452
+T060,negative_4,train,negative,Setup failed repeatedly this week.,setup fail repeatedly week,negative,0.6693911266284347,0.1616847717592202,0.1689241016123452
+T061,negative_5,train,negative,The dashboard is broken.,dashboard break,negative,0.6547897609151974,0.16584848514818815,0.17936175393661447
+T062,negative_5,train,negative,The dashboard is broken for my team.,dashboard break team,negative,0.6317880191275219,0.17479652122259312,0.19341545964988505
+T063,negative_5,train,negative,The dashboard is broken during the trial.,dashboard break trial,negative,0.6317880191275219,0.17479652122259312,0.19341545964988505
+T064,negative_5,train,negative,The dashboard is broken this week.,dashboard break week,negative,0.6317880191275219,0.17479652122259312,0.19341545964988505
+T065,negative_6,validation,negative,Billing charged me twice.,billing charge twice,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T066,negative_6,validation,negative,Billing charged me twice for my team.,billing charge twice team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T067,negative_6,validation,negative,Billing charged me twice during the trial.,billing charge twice trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T068,negative_6,validation,negative,Billing charged me twice this week.,billing charge twice week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T069,negative_7,validation,negative,The app is painfully slow.,app painfully slow,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T070,negative_7,validation,negative,The app is painfully slow for my team.,app painfully slow team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T071,negative_7,validation,negative,The app is painfully slow during the trial.,app painfully slow trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T072,negative_7,validation,negative,The app is painfully slow this week.,app painfully slow week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T073,negative_8,test,negative,Search results are irrelevant.,search result irrelevant,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T074,negative_8,test,negative,Search results are irrelevant for my team.,search result irrelevant team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T075,negative_8,test,negative,Search results are irrelevant during the trial.,search result irrelevant trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T076,negative_8,test,negative,Search results are irrelevant this week.,search result irrelevant week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T077,negative_9,test,negative,My export lost records.,export lose record,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T078,negative_9,test,negative,My export lost records for my team.,export lose record team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T079,negative_9,test,negative,My export lost records during the trial.,export lose record trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T080,negative_9,test,negative,My export lost records this week.,export lose record week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T081,neutral_0,train,neutral,The new update arrived today.,new update arrive today,neutral,0.16412191298792822,0.6501459489620848,0.185732138049987
+T082,neutral_0,train,neutral,The new update arrived today for my team.,new update arrive today team,neutral,0.1793230911658011,0.6239250945600205,0.19675181427417826
+T083,neutral_0,train,neutral,The new update arrived today during the trial.,new update arrive today trial,neutral,0.1793230911658011,0.6239250945600205,0.19675181427417826
+T084,neutral_0,train,neutral,The new update arrived today this week.,new update arrive today week,neutral,0.1793230911658011,0.6239250945600207,0.19675181427417823
+T085,neutral_1,train,neutral,I contacted support this morning.,contact support morning,neutral,0.1541542828555976,0.6952135409731947,0.15063217617120775
+T086,neutral_1,train,neutral,I contacted support this morning for my team.,contact support morning team,neutral,0.1723721102248537,0.6631760060344246,0.1644518837407217
+T087,neutral_1,train,neutral,I contacted support this morning during the trial.,contact support morning trial,neutral,0.1723721102248537,0.6631760060344246,0.1644518837407217
+T088,neutral_1,train,neutral,I contacted support this morning this week.,contact support morning week,neutral,0.1723721102248537,0.6631760060344246,0.1644518837407217
+T089,neutral_2,train,neutral,The service has three plans.,service three plan,neutral,0.16169843765362574,0.6858989778978201,0.15240258444855403
+T090,neutral_2,train,neutral,The service has three plans for my team.,service three plan team,neutral,0.17994845495979725,0.6540310365704894,0.1660205084697133
+T091,neutral_2,train,neutral,The service has three plans during the trial.,service three plan trial,neutral,0.17994845495979725,0.6540310365704896,0.16602050846971325
+T092,neutral_2,train,neutral,The service has three plans this week.,service three plan week,neutral,0.17994845495979725,0.6540310365704896,0.16602050846971325
+T093,neutral_3,train,neutral,The interface has a settings menu.,interface setting menu,neutral,0.16169843765362574,0.6858989778978201,0.15240258444855403
+T094,neutral_3,train,neutral,The interface has a settings menu for my team.,interface setting menu team,neutral,0.17994845495979725,0.6540310365704896,0.16602050846971325
+T095,neutral_3,train,neutral,The interface has a settings menu during the trial.,interface setting menu trial,neutral,0.17994845495979725,0.6540310365704896,0.16602050846971325
+T096,neutral_3,train,neutral,The interface has a settings menu this week.,interface setting menu week,neutral,0.17994845495979725,0.6540310365704896,0.16602050846971325
+T097,neutral_4,train,neutral,Setup takes several steps.,setup take several step,neutral,0.14963158793665646,0.69861545262854,0.1517529594348036
+T098,neutral_4,train,neutral,Setup takes several steps for my team.,setup take several step team,neutral,0.1637436353283592,0.6739581394317363,0.16229822523990448
+T099,neutral_4,train,neutral,Setup takes several steps during the trial.,setup take several step trial,neutral,0.1637436353283592,0.6739581394317363,0.16229822523990448
+T100,neutral_4,train,neutral,Setup takes several steps this week.,setup take several step week,neutral,0.1637436353283592,0.6739581394317363,0.16229822523990448
+T101,neutral_5,train,neutral,The dashboard shows reports.,dashboard show report,neutral,0.15877016488025647,0.6798653321102511,0.16136450300949234
+T102,neutral_5,train,neutral,The dashboard shows reports for my team.,dashboard show report team,neutral,0.17680069835192386,0.6482486824184494,0.1749506192296267
+T103,neutral_5,train,neutral,The dashboard shows reports during the trial.,dashboard show report trial,neutral,0.17680069835192386,0.6482486824184494,0.1749506192296267
+T104,neutral_5,train,neutral,The dashboard shows reports this week.,dashboard show report week,neutral,0.17680069835192386,0.6482486824184494,0.1749506192296267
+T105,neutral_6,validation,neutral,Billing happens monthly.,billing happen monthly,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T106,neutral_6,validation,neutral,Billing happens monthly for my team.,billing happen monthly team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T107,neutral_6,validation,neutral,Billing happens monthly during the trial.,billing happen monthly trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T108,neutral_6,validation,neutral,Billing happens monthly this week.,billing happen monthly week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T109,neutral_7,validation,neutral,The app runs on desktop.,app run desktop,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T110,neutral_7,validation,neutral,The app runs on desktop for my team.,app run desktop team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T111,neutral_7,validation,neutral,The app runs on desktop during the trial.,app run desktop trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T112,neutral_7,validation,neutral,The app runs on desktop this week.,app run desktop week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T113,neutral_8,test,neutral,Search has a date filter.,search date filter,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T114,neutral_8,test,neutral,Search has a date filter for my team.,search date filter team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T115,neutral_8,test,neutral,Search has a date filter during the trial.,search date filter trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T116,neutral_8,test,neutral,Search has a date filter this week.,search date filter week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T117,neutral_9,test,neutral,My export contains ten columns.,export contains ten column,neutral,0.3289488810083718,0.33844197700603235,0.33260914198559594
+T118,neutral_9,test,neutral,My export contains ten columns for my team.,export contains ten column team,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T119,neutral_9,test,neutral,My export contains ten columns during the trial.,export contains ten column trial,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134
+T120,neutral_9,test,neutral,My export contains ten columns this week.,export contains ten column week,negative,0.35307363835833705,0.3144235300921716,0.33250283154949134

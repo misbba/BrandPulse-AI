@@ -1,0 +1,44 @@
+{
+  "model_name": "TensorFlow/Keras LSTM",
+  "tensorflow_version": "2.22.0",
+  "keras_version": "3.16.0",
+  "random_state": 42,
+  "class_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "label_to_id": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "oov_token": "<UNK>",
+  "oov_index": 1,
+  "tokenizer_fitted_on": "train_only",
+  "vocab_size_with_pad": 45,
+  "max_seq_len": 12,
+  "padding": "post",
+  "truncating": "post",
+  "architecture": {
+    "embedding_dim": 16,
+    "mask_zero": false,
+    "lstm_units": 16,
+    "bidirectional": false,
+    "dropout": 0.2,
+    "dense_units": 3,
+    "dense_activation": "softmax",
+    "trainable_params": 2883
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "loss": "sparse_categorical_crossentropy",
+    "batch_size": 8,
+    "max_epochs": 40,
+    "early_stopping_monitor": "val_loss",
+    "early_stopping_patience": 6,
+    "epochs_ran": 13,
+    "best_epoch": 7
+  }
+}

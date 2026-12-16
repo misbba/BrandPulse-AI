@@ -1,0 +1,104 @@
+{
+  "splits_compared": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "class_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "records": [
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "split": "train",
+      "n": 72,
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "split": "validation",
+      "n": 24,
+      "accuracy": 0.5,
+      "precision_macro": 0.6,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4987
+    },
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "split": "test",
+      "n": 24,
+      "accuracy": 0.5,
+      "precision_macro": 0.6,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4987
+    },
+    {
+      "model": "TensorFlow/Keras LSTM",
+      "split": "train",
+      "n": 72,
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    {
+      "model": "TensorFlow/Keras LSTM",
+      "split": "validation",
+      "n": 24,
+      "accuracy": 0.5,
+      "precision_macro": 0.4667,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4127
+    },
+    {
+      "model": "TensorFlow/Keras LSTM",
+      "split": "test",
+      "n": 24,
+      "accuracy": 0.5,
+      "precision_macro": 0.4667,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4127
+    }
+  ],
+  "test_confusion_matrices": {
+    "tfidf_logistic_regression": [
+      [
+        6,
+        2,
+        0
+      ],
+      [
+        6,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        4
+      ]
+    ],
+    "tensorflow_lstm": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "validation": {
+    "n": 24,
+    "macro_f1": 1.0
+  },
+  "test": {
+    "n": 24,
+    "macro_f1": 1.0
+  }
+}
