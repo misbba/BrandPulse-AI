@@ -5,13 +5,15 @@ from __future__ import annotations
 import os
 import re
 import sys
+import tempfile
+import zipfile
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import nltk
 import pandas as pd
-from nltk.corpus import stopwords, wordnet
+from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
 REQUIRED_NLTK_RESOURCES: tuple[tuple[str, str], ...] = (
@@ -61,28 +63,121 @@ HASHTAG_PATTERN = re.compile(r"#")
 NON_ALPHA_PATTERN = re.compile(r"[^a-z\s]")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 
+# WordNet POS string constants ("a", "v", "r", "n") avoid triggering NLTK's lazy
+# corpus loader at module import time before ensure_nltk_resources() runs.
 WORDNET_POS_MAP: dict[str, str] = {
-    "J": wordnet.ADJ,
-    "V": wordnet.VERB,
-    "R": wordnet.ADV,
-    "N": wordnet.NOUN,
+    "J": "a",
+    "V": "v",
+    "R": "r",
+    "N": "n",
 }
 
 EXPECTED_COLUMNS: tuple[str, ...] = ("text_id", "group_id", "text", "label", "split")
 
+_VERIFIED_NLTK_PATHS: tuple[str, ...] | None = None
+
+
+def _register_nltk_path(path: str | Path | None) -> None:
+    """Register an existing NLTK data directory on nltk.data.path if missing."""
+    if not path:
+        return
+    resolved = str(Path(path))
+    if resolved not in nltk.data.path and os.path.isdir(resolved):
+        nltk.data.path.insert(0, resolved)
+
+
+def _find_nltk_resource(resource_path: str) -> str | None:
+    """Locate an installed NLTK resource in unpacked or zipped archive form."""
+    for candidate in (resource_path, f"{resource_path}.zip"):
+        try:
+            return str(nltk.data.find(candidate))
+        except (LookupError, zipfile.BadZipFile):
+            continue
+    return None
+
+
+def _is_writable_dir(path: Path) -> bool:
+    """Return True if path exists or can be created and written to cleanly."""
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".nltk_write_probe"
+        probe.touch()
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def _resolve_nltk_download_dir() -> str:
+    """Choose a writable NLTK download directory and register it on nltk.data.path."""
+    candidates: list[Path] = []
+    env_nltk_data = os.environ.get("NLTK_DATA")
+    if env_nltk_data:
+        candidates.append(Path(env_nltk_data))
+    candidates.extend(
+        [
+            Path(sys.prefix) / "nltk_data",
+            Path.home() / "nltk_data",
+            Path(tempfile.gettempdir()) / "nltk_data",
+        ]
+    )
+
+    for candidate in candidates:
+        if _is_writable_dir(candidate):
+            resolved = str(candidate)
+            if resolved not in nltk.data.path:
+                nltk.data.path.insert(0, resolved)
+            return resolved
+
+    raise RuntimeError(
+        "No writable directory is available to download required NLTK resources."
+    )
+
 
 def ensure_nltk_resources() -> None:
     """Verify required NLTK corpora/taggers exist locally, downloading any missing ones."""
-    env_nltk_dir = os.path.join(sys.prefix, "nltk_data")
-    if env_nltk_dir not in nltk.data.path and os.path.isdir(env_nltk_dir):
-        nltk.data.path.insert(0, env_nltk_dir)
+    global _VERIFIED_NLTK_PATHS
 
+    _register_nltk_path(os.path.join(sys.prefix, "nltk_data"))
+    _register_nltk_path(os.environ.get("NLTK_DATA"))
+
+    if _VERIFIED_NLTK_PATHS == tuple(nltk.data.path):
+        return
+
+    download_dir: str | None = None
     for resource_path, package_name in REQUIRED_NLTK_RESOURCES:
+        if _find_nltk_resource(resource_path) is not None:
+            continue
+
+        if download_dir is None:
+            download_dir = _resolve_nltk_download_dir()
+
         try:
-            nltk.data.find(resource_path)
-        except LookupError:
-            download_dir = env_nltk_dir if os.access(sys.prefix, os.W_OK) else None
-            nltk.download(package_name, download_dir=download_dir, quiet=True)
+            ok = nltk.download(
+                package_name,
+                download_dir=download_dir,
+                quiet=True,
+                raise_on_error=True,
+            )
+        except Exception as exc:
+            raise RuntimeError(
+                f"Failed to download required NLTK resource '{package_name}' "
+                f"({resource_path}) into '{download_dir}': {exc}"
+            ) from exc
+
+        if not ok:
+            raise RuntimeError(
+                f"NLTK downloader reported failure for resource '{package_name}' "
+                f"({resource_path}) using directory '{download_dir}'."
+            )
+
+        if _find_nltk_resource(resource_path) is None:
+            raise RuntimeError(
+                f"NLTK resource '{package_name}' ({resource_path}) was downloaded into "
+                f"'{download_dir}' but remains unavailable on nltk.data.path={nltk.data.path}."
+            )
+
+    _VERIFIED_NLTK_PATHS = tuple(nltk.data.path)
 
 
 @lru_cache(maxsize=1)
@@ -101,7 +196,7 @@ def _get_lemmatizer() -> WordNetLemmatizer:
 
 def _to_wordnet_pos(treebank_tag: str) -> str:
     """Map Penn Treebank POS tags to WordNet POS constants."""
-    return WORDNET_POS_MAP.get(treebank_tag[:1], wordnet.NOUN)
+    return WORDNET_POS_MAP.get(treebank_tag[:1], "n")
 
 
 def _normalize_text_base(text: Any) -> dict[str, str]:
