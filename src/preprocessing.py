@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import stat
 import sys
 import tempfile
 import zipfile
@@ -12,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import nltk
+from nltk import pathsec
 import pandas as pd
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
@@ -75,15 +77,26 @@ WORDNET_POS_MAP: dict[str, str] = {
 EXPECTED_COLUMNS: tuple[str, ...] = ("text_id", "group_id", "text", "label", "split")
 
 _VERIFIED_NLTK_PATHS: tuple[str, ...] | None = None
+_PRIVATE_NLTK_DIR: str | None = None
 
 
-def _register_nltk_path(path: str | Path | None) -> None:
+def _register_nltk_path(path: str | Path | None, *, prepend: bool = True) -> None:
     """Register an existing NLTK data directory on nltk.data.path if missing."""
     if not path:
         return
-    resolved = str(Path(path))
-    if resolved not in nltk.data.path and os.path.isdir(resolved):
+    try:
+        resolved = os.path.realpath(str(path))
+    except OSError:
+        resolved = str(Path(path))
+    if not os.path.isdir(resolved):
+        return
+    existing = {os.path.realpath(str(p)) for p in nltk.data.path if isinstance(p, str)}
+    if resolved in existing:
+        return
+    if prepend:
         nltk.data.path.insert(0, resolved)
+    else:
+        nltk.data.path.append(resolved)
 
 
 def _find_nltk_resource(resource_path: str) -> str | None:
@@ -96,62 +109,121 @@ def _find_nltk_resource(resource_path: str) -> str | None:
     return None
 
 
-def _is_writable_dir(path: Path) -> bool:
-    """Return True if path exists or can be created and written to cleanly."""
+def _is_writable_dir(path: str | Path) -> bool:
+    """Return True if path exists and allows creating and deleting files."""
+    dir_str = str(path)
     try:
-        path.mkdir(parents=True, exist_ok=True)
-        probe = path / ".nltk_write_probe"
-        probe.touch()
-        probe.unlink()
+        if not os.path.isdir(dir_str):
+            return False
+        with tempfile.NamedTemporaryFile(dir=dir_str, prefix=".nltk_probe_", delete=True):
+            pass
         return True
     except OSError:
         return False
 
 
-def _resolve_nltk_download_dir() -> str:
-    """Choose a writable NLTK download directory and register it on nltk.data.path."""
-    candidates: list[Path] = []
-    env_nltk_data = os.environ.get("NLTK_DATA")
-    if env_nltk_data:
-        candidates.append(Path(env_nltk_data))
-    candidates.extend(
-        [
-            Path(sys.prefix) / "nltk_data",
-            Path.home() / "nltk_data",
-            Path(tempfile.gettempdir()) / "nltk_data",
-        ]
-    )
+def _verify_private_nltk_dir(path: str | Path) -> str:
+    """Verify directory ownership, owner-only permissions, and writability."""
+    raw_path = str(path)
+    if os.path.islink(raw_path):
+        raise PermissionError(
+            f"Refusing symlinked NLTK download directory: '{raw_path}'."
+        )
 
-    for candidate in candidates:
-        if _is_writable_dir(candidate):
-            resolved = str(candidate)
-            if resolved not in nltk.data.path:
-                nltk.data.path.insert(0, resolved)
-            return resolved
+    resolved = os.path.realpath(raw_path)
+    try:
+        st = os.lstat(resolved)
+    except OSError as exc:
+        raise RuntimeError(
+            f"Cannot inspect private NLTK directory '{resolved}': {exc}"
+        ) from exc
 
-    raise RuntimeError(
-        "No writable directory is available to download required NLTK resources."
-    )
+    if not stat.S_ISDIR(st.st_mode):
+        raise RuntimeError(f"NLTK download path '{resolved}' is not a directory.")
+
+    if os.name == "posix":
+        current_uid = os.geteuid()
+        if st.st_uid != current_uid:
+            raise PermissionError(
+                f"Private NLTK directory '{resolved}' is owned by uid {st.st_uid}, "
+                f"expected current process uid {current_uid}."
+            )
+        if st.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+            raise PermissionError(
+                f"Private NLTK directory '{resolved}' must not be group- or world-writable "
+                f"(mode {oct(stat.S_IMODE(st.st_mode))})."
+            )
+        if stat.S_IMODE(st.st_mode) != 0o700:
+            raise PermissionError(
+                f"Private NLTK directory '{resolved}' must have owner-only 0o700 permissions "
+                f"(found {oct(stat.S_IMODE(st.st_mode))})."
+            )
+
+    if not pathsec.is_private_dir(resolved):
+        raise PermissionError(
+            f"NLTK pathsec security check rejected download directory '{resolved}'."
+        )
+
+    if not _is_writable_dir(resolved):
+        raise RuntimeError(
+            f"Private NLTK directory '{resolved}' is not writable by the current process."
+        )
+
+    return resolved
+
+
+def _ensure_private_nltk_dir() -> str:
+    """Return a verified, owner-private runtime directory for NLTK downloads."""
+    global _PRIVATE_NLTK_DIR
+
+    if _PRIVATE_NLTK_DIR is not None and os.path.isdir(_PRIVATE_NLTK_DIR):
+        verified = _verify_private_nltk_dir(_PRIVATE_NLTK_DIR)
+        _register_nltk_path(verified, prepend=True)
+        return verified
+
+    # Create a dedicated runtime temp dir instead of ~/nltk_data, which container
+    # environments like Streamlit Cloud can expose with shared permissions.
+    created = tempfile.mkdtemp(prefix="brandpulse_nltk_")
+    resolved = os.path.realpath(created)
+    try:
+        os.chmod(resolved, stat.S_IRWXU)  # Restrict to 0o700 (owner rwx only).
+        verified = _verify_private_nltk_dir(resolved)
+    except Exception:
+        try:
+            os.rmdir(resolved)
+        except OSError:
+            pass
+        raise
+
+    _register_nltk_path(verified, prepend=True)
+    _PRIVATE_NLTK_DIR = verified
+    return verified
 
 
 def ensure_nltk_resources() -> None:
     """Verify required NLTK corpora/taggers exist locally, downloading any missing ones."""
     global _VERIFIED_NLTK_PATHS
 
-    _register_nltk_path(os.path.join(sys.prefix, "nltk_data"))
-    _register_nltk_path(os.environ.get("NLTK_DATA"))
+    _register_nltk_path(os.path.join(sys.prefix, "nltk_data"), prepend=True)
+    _register_nltk_path(os.environ.get("NLTK_DATA"), prepend=True)
+    if _PRIVATE_NLTK_DIR:
+        _register_nltk_path(_PRIVATE_NLTK_DIR, prepend=True)
 
-    if _VERIFIED_NLTK_PATHS == tuple(nltk.data.path):
+    current_paths = tuple(nltk.data.path)
+    if _VERIFIED_NLTK_PATHS == current_paths:
         return
 
-    download_dir: str | None = None
-    for resource_path, package_name in REQUIRED_NLTK_RESOURCES:
-        if _find_nltk_resource(resource_path) is not None:
-            continue
+    missing = [
+        (resource_path, package_name)
+        for resource_path, package_name in REQUIRED_NLTK_RESOURCES
+        if _find_nltk_resource(resource_path) is None
+    ]
+    if not missing:
+        _VERIFIED_NLTK_PATHS = tuple(nltk.data.path)
+        return
 
-        if download_dir is None:
-            download_dir = _resolve_nltk_download_dir()
-
+    download_dir = _ensure_private_nltk_dir()
+    for resource_path, package_name in missing:
         try:
             ok = nltk.download(
                 package_name,
