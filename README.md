@@ -21,10 +21,13 @@ An end-to-end Natural Language Processing classification and interactive analyti
 
 ---
 
-## Execution Status (Local Only)
+## Live Demo
 
-- **GitHub Repository:** [https://github.com/misbba/BrandPulse-AI](https://github.com/misbba/BrandPulse-AI)
-- **Deployment Status:** Configured and verified for **local execution** (`http://localhost:8501`). This application is not publicly deployed on Streamlit Community Cloud at this stage.
+The **BrandPulse AI – Analytics Console** is deployed on **Streamlit Community Cloud**.
+
+- **Live Application:** [Launch BrandPulse AI](https://brandpulse-ai-b7dapsdbdwxbcchjujvrhi.streamlit.app/)
+- **Deployment Platform:** Streamlit Community Cloud
+- **GitHub Repository:** [BrandPulse AI](https://github.com/misbba/BrandPulse-AI)
 - **Data Disclosure:** Uses the provided **120-record synthetic sample dataset** (`data/texts.csv`). BrandPulse AI does **not** connect to a live Twitter/X API or stream real social-media posts.
 
 ---
@@ -424,7 +427,7 @@ All verification modules reside in [`tests/`](tests/) and have been executed and
 - **Larger Real-World Social Corpus:** Train and evaluate on thousands of labeled tweets across diverse domains and sarcasm/negation patterns.
 - **Subword / Pretrained Contextual Embeddings:** Fine-tune pretrained transformer encoders or pretrained embeddings (e.g., GloVe / FastText) to reduce out-of-vocabulary collapse from unseen domain terms.
 - **N-Gram & Negation-Scope Features:** Incorporate bigrams/trigrams (`not_useful`) or calibrated ensemble scoring when backed by larger training sets.
-- **Public Cloud Deployment & Streaming Connector:** Optionally connect an authorized social data pipeline and host the dashboard publicly with rate limits and monitoring.
+- **Live Streaming Connector & Production Monitoring:** Optionally connect an authorized social data pipeline alongside request rate limits and cloud telemetry monitoring.
 
 ---
 
@@ -432,4 +435,6 @@ All verification modules reside in [`tests/`](tests/) and have been executed and
 
 - **Project Name:** BrandPulse AI – Sentiment Analysis on Twitter Data (NLP)
 - **Program Context:** Persevex Artificial Intelligence Internship Project
-- **GitHub Repository:** [https://github.com/misbba/BrandPulse-AI](https://github.com/misbba/BrandPulse-AI)
+- **Deployment Platform:** Streamlit Community Cloud
+- **Live Application:** [Launch BrandPulse AI](https://brandpulse-ai-b7dapsdbdwxbcchjujvrhi.streamlit.app/)
+- **GitHub Repository:** [BrandPulse AI](https://github.com/misbba/BrandPulse-AI)
