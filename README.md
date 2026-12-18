@@ -28,7 +28,6 @@ The **BrandPulse AI – Analytics Console** is deployed on **Streamlit Community
 - **Live Application:** [Launch BrandPulse AI](https://brandpulse-ai-b7dapsdbdwxbcchjujvrhi.streamlit.app/)
 - **Deployment Platform:** Streamlit Community Cloud
 - **GitHub Repository:** [BrandPulse AI](https://github.com/misbba/BrandPulse-AI)
-- **Data Disclosure:** Uses the provided **120-record synthetic sample dataset** (`data/texts.csv`). BrandPulse AI does **not** connect to a live Twitter/X API or stream real social-media posts.
 
 ---
 
