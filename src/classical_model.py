@@ -22,6 +22,7 @@ from sklearn.metrics import (
     confusion_matrix,
     precision_recall_fscore_support,
 )
+from sklearn.naive_bayes import MultinomialNB
 
 from src.preprocessing import clean_text
 
@@ -49,6 +50,7 @@ DEFAULT_CANDIDATES: tuple[CandidateConfig, ...] = (
     CandidateConfig(ngram_range=(1, 2), min_df=1, sublinear_tf=False, alpha=1.0),
     CandidateConfig(ngram_range=(1, 2), min_df=2, sublinear_tf=False, alpha=1.0),
 )
+DEFAULT_NB_ALPHAS: tuple[float, ...] = (1.0, 0.5, 0.1, 2.0)
 
 
 def _build_logistic_regression(alpha: float) -> LogisticRegression:
@@ -323,12 +325,12 @@ def load_classical_artifacts(models_dir: str | Path) -> tuple[TfidfVectorizer, L
     return vectorizer, model
 
 
-def predict_classical(
+def _predict_with_vectorizer(
     texts: list[str],
     vectorizer: TfidfVectorizer,
-    model: LogisticRegression,
+    model: Any,
 ) -> list[dict[str, Any]]:
-    """Preprocess raw inputs and predict sentiment labels + class probabilities."""
+    """Preprocess raw inputs, transform with fitted TF-IDF, and format class predictions."""
     cleaned = [clean_text(t) for t in texts]
     features = vectorizer.transform(cleaned)
     preds = model.predict(features)
@@ -348,6 +350,15 @@ def predict_classical(
             }
         )
     return results
+
+
+def predict_classical(
+    texts: list[str],
+    vectorizer: TfidfVectorizer,
+    model: LogisticRegression,
+) -> list[dict[str, Any]]:
+    """Preprocess raw inputs and predict sentiment labels + class probabilities."""
+    return _predict_with_vectorizer(texts, vectorizer, model)
 
 
 def train_and_evaluate_classical(
@@ -428,4 +439,300 @@ def train_and_evaluate_classical(
         "metrics": metrics_payload,
         "artifacts": artifact_paths,
         "predictions_df": predictions_df,
+    }
+
+
+def _verify_train_only_vectorizer(
+    vectorizer: TfidfVectorizer, train_df: pd.DataFrame
+) -> None:
+    """Confirm a loaded TF-IDF vectorizer is fitted strictly on the training split only."""
+    if not hasattr(vectorizer, "vocabulary_") or not hasattr(vectorizer, "idf_"):
+        raise ValueError("Loaded TF-IDF vectorizer is not fitted.")
+
+    ref_vectorizer = TfidfVectorizer(
+        lowercase=vectorizer.lowercase,
+        ngram_range=vectorizer.ngram_range,
+        min_df=vectorizer.min_df,
+        sublinear_tf=vectorizer.sublinear_tf,
+    ).fit(train_df[FEATURE_COLUMN])
+    if set(vectorizer.vocabulary_.keys()) != set(ref_vectorizer.vocabulary_.keys()):
+        raise ValueError(
+            "TF-IDF vectorizer vocabulary does not match train-only vocabulary."
+        )
+
+
+def select_and_train_naive_bayes(
+    train_df: pd.DataFrame,
+    val_df: pd.DataFrame,
+    vectorizer: TfidfVectorizer,
+    alphas: tuple[float, ...] = DEFAULT_NB_ALPHAS,
+) -> tuple[MultinomialNB, dict[str, Any], list[dict[str, Any]]]:
+    """Train MultinomialNB strictly on train TF-IDF features and select alpha on validation."""
+    _verify_train_only_vectorizer(vectorizer, train_df)
+    x_train = vectorizer.transform(train_df[FEATURE_COLUMN])
+    y_train = train_df[TARGET_COLUMN]
+    x_val = vectorizer.transform(val_df[FEATURE_COLUMN])
+    y_val = val_df[TARGET_COLUMN]
+
+    trials: list[dict[str, Any]] = []
+    best_bundle: tuple[tuple[float, float, float], MultinomialNB, dict[str, Any]] | None = None
+
+    for alpha in alphas:
+        model = MultinomialNB(alpha=alpha)
+        model.fit(x_train, y_train)
+        val_pred = model.predict(x_val)
+        val_metrics = evaluate_predictions(y_val, val_pred)
+
+        trial_record = {
+            "alpha": float(alpha),
+            "fit_prior": bool(model.fit_prior),
+            "vocab_size": len(vectorizer.vocabulary_),
+            "val_accuracy": val_metrics["accuracy"],
+            "val_precision_macro": val_metrics["precision_macro"],
+            "val_recall_macro": val_metrics["recall_macro"],
+            "val_f1_macro": val_metrics["f1_macro"],
+        }
+        trials.append(trial_record)
+
+        rank_key = (
+            val_metrics["f1_macro"],
+            val_metrics["accuracy"],
+            val_metrics["precision_macro"],
+        )
+        if best_bundle is None or rank_key > best_bundle[0]:
+            best_bundle = (rank_key, model, trial_record)
+
+    assert best_bundle is not None
+    _, best_model, best_config = best_bundle
+    return best_model, best_config, trials
+
+
+def save_naive_bayes_artifacts(
+    model: MultinomialNB,
+    metrics_payload: dict[str, Any],
+    predictions_df: pd.DataFrame,
+    models_dir: str | Path,
+    results_dir: str | Path,
+) -> dict[str, str]:
+    """Persist MultinomialNB artifacts separately without touching Logistic Regression files."""
+    m_dir = Path(models_dir)
+    r_dir = Path(results_dir)
+    m_dir.mkdir(parents=True, exist_ok=True)
+    r_dir.mkdir(parents=True, exist_ok=True)
+
+    model_path = m_dir / "naive_bayes.joblib"
+    metrics_path = r_dir / "naive_bayes_metrics.json"
+    preds_path = r_dir / "naive_bayes_predictions.csv"
+    cm_val_path = r_dir / "naive_bayes_confusion_matrix_validation.png"
+    cm_test_path = r_dir / "naive_bayes_confusion_matrix_test.png"
+
+    joblib.dump(model, model_path)
+    metrics_path.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
+    predictions_df.to_csv(preds_path, index=False)
+
+    fig_val = plot_confusion_matrix_figure(
+        metrics_payload["validation"]["confusion_matrix"],
+        CLASS_ORDER,
+        "TF-IDF + Multinomial Naive Bayes — Validation Confusion Matrix",
+        cm_val_path,
+    )
+    plt.close(fig_val)
+
+    fig_test = plot_confusion_matrix_figure(
+        metrics_payload["test"]["confusion_matrix"],
+        CLASS_ORDER,
+        "TF-IDF + Multinomial Naive Bayes — Test Confusion Matrix",
+        cm_test_path,
+    )
+    plt.close(fig_test)
+
+    return {
+        "model": str(model_path),
+        "metrics": str(metrics_path),
+        "predictions": str(preds_path),
+        "cm_validation": str(cm_val_path),
+        "cm_test": str(cm_test_path),
+    }
+
+
+def load_naive_bayes_artifacts(
+    models_dir: str | Path,
+) -> tuple[TfidfVectorizer, MultinomialNB]:
+    """Load the existing shared TF-IDF vectorizer and saved MultinomialNB model."""
+    m_dir = Path(models_dir)
+    vectorizer = joblib.load(m_dir / "tfidf_vectorizer.joblib")
+    model = joblib.load(m_dir / "naive_bayes.joblib")
+    return vectorizer, model
+
+
+def predict_naive_bayes(
+    texts: list[str],
+    vectorizer: TfidfVectorizer,
+    model: MultinomialNB,
+) -> list[dict[str, Any]]:
+    """Preprocess raw inputs and predict sentiment using TF-IDF + MultinomialNB."""
+    return _predict_with_vectorizer(texts, vectorizer, model)
+
+
+def train_and_evaluate_naive_bayes(
+    processed_csv_path: str | Path,
+    models_dir: str | Path,
+    results_dir: str | Path,
+    alphas: tuple[float, ...] = DEFAULT_NB_ALPHAS,
+) -> dict[str, Any]:
+    """Train and evaluate MultinomialNB using the existing fitted TF-IDF vectorizer only."""
+    m_dir = Path(models_dir)
+    vectorizer_path = m_dir / "tfidf_vectorizer.joblib"
+    if not vectorizer_path.exists():
+        raise FileNotFoundError(
+            f"Existing fitted TF-IDF vectorizer not found at '{vectorizer_path}'."
+        )
+
+    full_df, train_df, val_df, test_df = load_processed_splits(processed_csv_path)
+    vectorizer: TfidfVectorizer = joblib.load(vectorizer_path)
+
+    model, best_config, tuning_trials = select_and_train_naive_bayes(
+        train_df=train_df,
+        val_df=val_df,
+        vectorizer=vectorizer,
+        alphas=alphas,
+    )
+
+    x_train = vectorizer.transform(train_df[FEATURE_COLUMN])
+    x_val = vectorizer.transform(val_df[FEATURE_COLUMN])
+    x_test = vectorizer.transform(test_df[FEATURE_COLUMN])
+
+    train_metrics = evaluate_predictions(train_df[TARGET_COLUMN], model.predict(x_train))
+    val_metrics = evaluate_predictions(val_df[TARGET_COLUMN], model.predict(x_val))
+    test_metrics = evaluate_predictions(test_df[TARGET_COLUMN], model.predict(x_test))
+
+    x_all = vectorizer.transform(full_df[FEATURE_COLUMN])
+    all_preds = model.predict(x_all)
+    all_probs = model.predict_proba(x_all)
+    prob_df = pd.DataFrame(all_probs, columns=[f"prob_{c}" for c in model.classes_])
+
+    predictions_df = pd.concat(
+        [
+            full_df[["text_id", "group_id", "split", "label", "text", "cleaned_text"]],
+            pd.Series(all_preds, name="predicted_label"),
+            prob_df,
+        ],
+        axis=1,
+    )
+
+    model_params = model.get_params()
+    metrics_payload: dict[str, Any] = {
+        "model_name": "TF-IDF + Multinomial Naive Bayes",
+        "feature_column": FEATURE_COLUMN,
+        "target_column": TARGET_COLUMN,
+        "excluded_columns": list(EXCLUDED_COLUMNS),
+        "split_sizes": {"train": len(train_df), "validation": len(val_df), "test": len(test_df)},
+        "tfidf_config": {
+            "reused_existing_vectorizer": "models/tfidf_vectorizer.joblib",
+            "lowercase": vectorizer.lowercase,
+            "ngram_range": list(vectorizer.ngram_range),
+            "min_df": vectorizer.min_df,
+            "sublinear_tf": vectorizer.sublinear_tf,
+            "vocab_size": len(vectorizer.vocabulary_),
+            "idf_fitted_on": "train_only",
+        },
+        "naive_bayes_config": {
+            "classifier": "MultinomialNB",
+            "alpha": model_params.get("alpha"),
+            "fit_prior": model_params.get("fit_prior"),
+            "class_prior": model_params.get("class_prior"),
+            "classes": [str(c) for c in model.classes_],
+        },
+        "selected_candidate": best_config,
+        "validation_tuning_trials": tuning_trials,
+        "train": train_metrics,
+        "validation": val_metrics,
+        "test": test_metrics,
+    }
+
+    artifact_paths = save_naive_bayes_artifacts(
+        model=model,
+        metrics_payload=metrics_payload,
+        predictions_df=predictions_df,
+        models_dir=models_dir,
+        results_dir=results_dir,
+    )
+
+    return {
+        "metrics": metrics_payload,
+        "artifacts": artifact_paths,
+        "predictions_df": predictions_df,
+    }
+
+
+def build_classical_comparison(
+    classical_metrics_path: str | Path,
+    naive_bayes_metrics_path: str | Path,
+    results_dir: str | Path,
+    lstm_metrics_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Create separate Classical comparison CSV/JSON comparing Logistic Regression vs. Naive Bayes."""
+    lr_payload = json.loads(Path(classical_metrics_path).read_text(encoding="utf-8"))
+    nb_payload = json.loads(Path(naive_bayes_metrics_path).read_text(encoding="utf-8"))
+
+    rows: list[dict[str, Any]] = []
+    for model_label, payload in [
+        ("TF-IDF + Logistic Regression", lr_payload),
+        ("TF-IDF + Multinomial Naive Bayes", nb_payload),
+    ]:
+        for split_name in ("train", "validation", "test"):
+            m = payload[split_name]
+            rows.append(
+                {
+                    "model": model_label,
+                    "split": split_name,
+                    "n": m["n"],
+                    "accuracy": m["accuracy"],
+                    "precision_macro": m["precision_macro"],
+                    "recall_macro": m["recall_macro"],
+                    "f1_macro": m["f1_macro"],
+                }
+            )
+
+    comp_df = pd.DataFrame(rows)
+    r_dir = Path(results_dir)
+    r_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = r_dir / "classical_model_comparison.csv"
+    json_path = r_dir / "classical_model_comparison.json"
+
+    comp_df.to_csv(csv_path, index=False)
+
+    payload_out: dict[str, Any] = {
+        "splits_compared": ["train", "validation", "test"],
+        "class_order": list(CLASS_ORDER),
+        "records": rows,
+        "validation_confusion_matrices": {
+            "tfidf_logistic_regression": lr_payload["validation"]["confusion_matrix"],
+            "tfidf_multinomial_naive_bayes": nb_payload["validation"]["confusion_matrix"],
+        },
+        "test_confusion_matrices": {
+            "tfidf_logistic_regression": lr_payload["test"]["confusion_matrix"],
+            "tfidf_multinomial_naive_bayes": nb_payload["test"]["confusion_matrix"],
+        },
+    }
+    if lstm_metrics_path is not None and Path(lstm_metrics_path).exists():
+        lstm_payload = json.loads(Path(lstm_metrics_path).read_text(encoding="utf-8"))
+        payload_out["lstm_test_reference"] = {
+            "model": "TensorFlow/Keras LSTM",
+            "split": "test",
+            "n": lstm_payload["test"]["n"],
+            "accuracy": lstm_payload["test"]["accuracy"],
+            "precision_macro": lstm_payload["test"]["precision_macro"],
+            "recall_macro": lstm_payload["test"]["recall_macro"],
+            "f1_macro": lstm_payload["test"]["f1_macro"],
+        }
+
+    json_path.write_text(json.dumps(payload_out, indent=2), encoding="utf-8")
+    return {
+        "comparison_df": comp_df,
+        "comparison_payload": payload_out,
+        "artifacts": {
+            "csv": str(csv_path),
+            "json": str(json_path),
+        },
     }
